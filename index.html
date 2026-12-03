@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алгебраїчний адвент — 7 клас</title>
+<style>
+:root{--navy:#0b1d45;--navy2:#17366b;--gold:#ffd66b;--cream:#fff8e9;--red:#c83d50;--green:#23966b;--ink:#203052}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#284b82 0,transparent 28%),linear-gradient(155deg,var(--navy),var(--navy2) 60%,#33245e);overflow-x:hidden}
+body:before{content:"✦  ·  ❄   ✧     ·    ❄       ✦      ·";position:fixed;inset:0;opacity:.23;font-size:25px;line-height:3.8;letter-spacing:22px;pointer-events:none;word-break:break-all}
+#app{position:relative;max-width:850px;margin:auto;padding:14px 16px 28px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff30;padding:4px 0 14px}
+h1{font-family:Georgia,serif;color:var(--gold);font-size:clamp(1.55rem,4vw,2.35rem);margin:0;text-shadow:0 2px 14px #ffd66b55}
+.subtitle{color:#d3e2ff;font-weight:700;margin-top:4px}
+.pill{border:1px solid #ffd66b88;background:#ffffff12;border-radius:999px;padding:8px 12px;font-size:.85rem;white-space:nowrap}
+.panel{background:#102a58dd;border:1px solid #ffd66b99;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 12px 30px #0003}
+h2{color:var(--gold);margin:0 0 12px;font-size:1.35rem}
+.muted{color:#c6d8fa}.entry{max-width:470px;margin:34px auto}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input{width:100%;padding:12px;border:2px solid #d8e3f7;border-radius:11px;font:inherit;color:var(--ink);background:white}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;background:linear-gradient(#ffe59a,#f2bd42);color:#4d3500;font-weight:900;padding:11px 17px;box-shadow:0 3px 0 #b17b1b;margin-top:12px}
+.btn.secondary{background:#fff;color:#24416f;box-shadow:none;border:1px solid #d7e3f5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.wide{width:100%}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#ffffff12;border-radius:13px;padding:12px}
+.bar{height:11px;background:#ffffff25;border-radius:99px;overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#f4bd42,#ffe89c);width:0;transition:width .3s}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:110px;border:1px solid #ffffff55;background:#ffffff12;color:#e5eeff;border-radius:12px;padding:10px;font-weight:800}
+.tab.active{background:var(--gold);color:#513900;border-color:#fff0b5}
+.calendar{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+.day{aspect-ratio:1;border-radius:14px;border:2px solid #ffffff55;background:#ffffff12;color:white;font-size:clamp(1.1rem,3vw,1.6rem);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.day small{font-size:.65rem;font-weight:700}
+.day.lock{opacity:.4;filter:grayscale(1);cursor:not-allowed}
+.day.today{background:linear-gradient(145deg,#fff0ad,#f6bd42);color:#553900;border-color:white;box-shadow:0 0 18px #ffd66b99}
+.day.done{background:linear-gradient(145deg,#2cac7c,#126448);border-color:var(--gold)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:#cbdafa;font-size:.82rem;margin-top:12px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px}
+.tree-row{display:flex;justify-content:center;gap:8px;min-height:43px}
+.tree-row span{font-size:1.8rem;filter:drop-shadow(0 0 7px #ffd66b66)}
+.tree-base{font-size:2rem}
+.question{font-size:1.1rem;line-height:1.5;font-weight:750;margin:15px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;color:var(--ink);border:2px solid #d9e4f5;border-radius:13px;padding:13px 10px;font-weight:800;text-align:left;min-height:54px}
+.opt:hover{border-color:#e7b83d;background:#fff9e8}
+.opt.selected{border-color:#e2ac2f;background:#fff0bf}
+.opt.correct{border-color:#36b27f;background:#e5fff2}
+.opt.wrong{border-color:#d94c59;background:#ffe9eb}
+.feedback{margin-top:13px;padding:12px;border-radius:12px;line-height:1.45;font-weight:700}
+.feedback.good{background:#dff8e9;color:#155c3e}.feedback.bad{background:#fff0d6;color:#765000}
+.qdots{display:flex;gap:7px;margin:12px 0}
+.qdots i{width:12px;height:12px;border:1px solid var(--gold);border-radius:50%}
+.qdots i.done{background:var(--gold)}
+.hidden{display:none!important}
+footer{text-align:center;color:#9fb6df;font-size:.78rem;margin:22px 0}
+@media(max-width:520px){#app{padding:10px}.panel{padding:14px}.calendar{gap:6px}.day{border-radius:10px}.options{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><div id="app">
+<header><div><h1>Алгебраїчний адвент</h1><div class="subtitle">7 клас · 1–25 грудня</div></div><div class="pill" id="who">🎄 Зимовий виклик</div></header>
+<section id="entry" class="panel entry">
+<h2>Вітаємо в математичному адвенті!</h2>
+<p class="muted">Щодня на тебе чекають три короткі завдання. За виконаний день ти отримаєш прикрасу для своєї ялинки.</p>
+<label for="surname">Прізвище</label><input id="surname" autocomplete="family-name" placeholder="Введи прізвище">
+<label for="firstname">Ім’я</label><input id="firstname" autocomplete="given-name" placeholder="Введи ім’я">
+<button class="btn wide" id="enter">Розпочати</button>
+<p class="muted" style="font-size:.82rem">Вводь ім’я та прізвище однаково під час кожного входу. Прогрес зберігається в цьому браузері на цьому пристрої.</p>
+</section>
+<main id="main" class="hidden">
+<section class="panel">
+<div class="stats"><div class="stat"><b id="progressText">Виконано: 0 з 25</b><div class="bar"><i id="progressBar"></i></div></div><div class="stat"><b id="toyText">Прикрас на ялинці: 0</b><div class="muted" style="font-size:.82rem;margin-top:7px">Три правильні відповіді — одна прикраса!</div></div></div>
+</section>
+<nav class="tabs"><button class="tab active" id="calTab">🎁 Календар</button><button class="tab" id="treeTab">🎄 Моя ялинка</button></nav>
+<section id="calendarPane" class="panel"><h2>Обери день</h2><p class="muted">Відкриваються віконечка поточного дня та попередніх днів. Пропущені дні можна наздогнати.</p><div id="calendar" class="calendar"></div><div class="legend"><span>🟡 доступний день</span><span>🔒 ще зачинено</span><span>🎁 виконано</span></div></section>
+<section id="treePane" class="panel hidden"><h2>Моя святкова ялинка</h2><p class="muted">Кожна прикраса — це день, у якому ти правильно виконав усі три завдання.</p><div id="tree" class="tree"></div></section>
+<section id="taskPane" class="panel hidden"><button class="btn secondary" id="back">← До календаря</button><div class="muted" id="dayLabel" style="margin-top:12px;font-weight:800"></div><h2 id="topicTitle"></h2><div class="qdots" id="qdots"></div><div id="question" class="question"></div><div id="options" class="options"></div><div id="feedback"></div><button id="next" class="btn wide hidden">Наступне завдання</button><div id="dayComplete" class="hidden"><h2>🎉 День виконано!</h2><p>Ти заробив прикрасу для своєї ялинки. Чудова робота!</p><button class="btn wide" id="toTree">Подивитися на ялинку</button></div></section>
+</main><footer>Алгебраїчний адвент · 25 днів математичних відкриттів ✨</footer></div>
+<script>
+const topics = [
+["Числа зі знаками",[
+["Обчисли: −8 + 13",["−21","5","−5","21"],1,"Числа з різними знаками віднімаємо за модулем: 13 − 8 = 5. Беремо знак більшого модуля."],
+["Обчисли: −6 − 9",["3","−3","−15","15"],2,"Віднімання 9 замінюємо додаванням протилежного числа: −6 + (−9) = −15."],
+["Обчисли: (−4) · (−7)",["−28","28","−11","11"],1,"Добуток двох від’ємних чисел додатний: 4 · 7 = 28."]
+]],
+["Дії з раціональними числами",[
+["Обчисли: 18 : (−3)",["6","−6","−15","15"],1,"Частка чисел із різними знаками від’ємна: 18 : 3 = 6."],
+["Обчисли: −2,5 + 4",["−6,5","−1,5","1,5","6,5"],2,"Модуль додатного числа більший: 4 − 2,5 = 1,5."],
+["Обчисли: (−3) · 4 · (−2)",["−24","24","−9","9"],1,"(−3) · 4 = −12, а (−12) · (−2) = 24."]
+]],
+["Порядок дій",[
+["Обчисли: 5 − 2 · 6",["18","−7","7","−18"],1,"Спочатку множення: 2 · 6 = 12; потім 5 − 12 = −7."],
+["Обчисли: (−18 + 6) : 3",["−8","−4","4","8"],1,"У дужках −18 + 6 = −12; −12 : 3 = −4."],
+["Який знак має добуток п’яти від’ємних множників?",["Додатний","Від’ємний","Нуль","Визначити неможливо"],1,"Добуток непарної кількості від’ємних множників — від’ємний."]
+]],
+["Лінійні рівняння",[
+["Розв’яжи: x + 7 = 12",["−5","5","19","−19"],1,"Переносимо 7: x = 12 − 7 = 5."],
+["Розв’яжи: 3x = −21",["7","−7","−18","18"],1,"Ділимо обидві частини на 3: x = −21 : 3 = −7."],
+["Розв’яжи: 2x − 5 = 9",["2","7","−7","−2"],1,"2x = 9 + 5 = 14, тому x = 7."]
+]],
+["Рівняння з дужками",[
+["Розв’яжи: 4(x − 2) = 12",["1","5","−1","3"],1,"Ділимо на 4: x − 2 = 3, отже x = 5."],
+["Розв’яжи: 5x + 8 = 3x − 6",["−7","7","−1","1"],0,"5x − 3x = −6 − 8; 2x = −14; x = −7."],
+["Яке число є коренем рівняння 2(x + 3) = 14?",["2","4","5","7"],1,"2(x + 3) = 14 ⇒ x + 3 = 7 ⇒ x = 4."]
+]],
+["Степінь із натуральним показником",[
+["Чому дорівнює 2⁵?",["10","16","25","32"],3,"2⁵ = 2 · 2 · 2 · 2 · 2 = 32."],
+["У виразі 7⁴ число 7 — це…",["показник степеня","основа степеня","значення степеня","множник"],1,"Число, яке підносять до степеня, називають основою."],
+["Який запис означає добуток 3 · 3 · 3 · 3?",["3³","4³","3⁴","3 · 4"],2,"Чотири однакові множники 3 записують як 3⁴."]
+]],
+["Властивості степеня",[
+["Обери правильну рівність: a³ · a⁵",["a¹⁵","a⁸","a²","a³⁵"],1,"Під час множення степенів з однаковими основами показники додають: a³ · a⁵ = a⁸."],
+["Обчисли: 5⁶ : 5⁴",["5²","5¹⁰","5²⁴","5³"],0,"Під час ділення степенів з однаковими основами показники віднімають: 5⁶⁻⁴ = 5²."],
+["Обери правильну рівність: (x²)³",["x⁵","x⁶","x⁸","x⁹"],1,"Під час піднесення степеня до степеня показники перемножують."]
+]],
+["Степені та обчислення",[
+["Чому дорівнює 10³?",["30","100","1000","10 000"],2,"10³ = 10 · 10 · 10 = 1000."],
+["Обчисли: 2³ + 3²",["17","25","13","36"],0,"2³ = 8, 3² = 9; 8 + 9 = 17."],
+["Який вираз дорівнює 4⁵?",["4 · 5","4 + 4 + 4 + 4 + 4","4 · 4 · 4 · 4 · 4","5 · 5 · 5 · 5"],2,"Степінь 4⁵ — це добуток п’яти множників, кожен з яких дорівнює 4."]
+]],
+["Порівняння степенів",[
+["Порівняй: 2⁴ і 4²",["2⁴ > 4²","2⁴ < 4²","2⁴ = 4²","Порівняти неможливо"],2,"2⁴ = 16 і 4² = 16, отже числа рівні."],
+["Який степінь має найбільше значення?",["3²","2³","5¹","4²"],3,"3² = 9, 2³ = 8, 5¹ = 5, 4² = 16."],
+["Обчисли: (−2)⁴",["−16","16","−8","8"],1,"Парний степінь від’ємного числа додатний: (−2)⁴ = 16."]
+]],
+["Одночлени",[
+["Який вираз є одночленом?",["2x + 3","5a²b","x − y","a : b + 1"],1,"Одночлен — це добуток чисел, змінних та їхніх степенів із натуральними показниками або нульовими."],
+["Визнач коефіцієнт одночлена −7x²y",["7","−7","2","−2"],1,"Числовий множник одночлена — його коефіцієнт. Тут це −7."],
+["Який степінь одночлена 3a²b³?",["2","3","5","6"],2,"Степінь одночлена — сума показників усіх змінних: 2 + 3 = 5."]
+]],
+["Стандартний вигляд одночлена",[
+["Який запис одночлена 2 · x · 3 · x² у стандартному вигляді?",["5x³","6x³","6x²","6x"],1,"Множимо коефіцієнти 2 · 3 = 6 та додаємо показники x: x · x² = x³."],
+["Який коефіцієнт одночлена 0,5a³b · (−4b²)?",["2","−2","−4","−0,5"],1,"0,5 · (−4) = −2."],
+["Знайди степінь одночлена 8m⁴n²",["4","2","6","8"],2,"Степінь дорівнює 4 + 2 = 6."]
+]],
+["Множення одночленів",[
+["Спрости: 3a² · 4a³",["7a⁵","12a⁵","12a⁶","7a⁶"],1,"Множимо коефіцієнти та додаємо показники: 3 · 4 = 12; a² · a³ = a⁵."],
+["Спрости: (−2x) · 5y",["−10xy","10xy","−7xy","−10x⁵y"],0,"Коефіцієнти: −2 · 5 = −10; змінні: xy."],
+["Спрости: 2m³n · (−3mn²)",["−6m⁴n³","6m⁴n³","−6m³n²","−m⁴n³"],0,"−6; m³ · m = m⁴; n · n² = n³."]
+]],
+["Піднесення одночлена до степеня",[
+["Обчисли: (2a²)³",["6a⁶","8a⁶","8a⁵","2a⁶"],1,"2³ = 8, а (a²)³ = a⁶. Отже, 8a⁶."],
+["Обчисли: (−3x)²",["−9x²","9x²","−6x²","6x"],1,"Парний степінь від’ємного коефіцієнта додатний: (−3)²x² = 9x²."],
+["Обери правильний результат: (ab²)³",["a³b⁵","a³b⁶","a⁶b⁶","ab⁶"],1,"Підносимо кожний множник до третього степеня: a³b⁶."]
+]],
+["Ділення одночленів",[
+["Спрости: 12a⁵ : 3a²",["4a³","4a⁷","9a³","4a²"],0,"12 : 3 = 4; a⁵ : a² = a³."],
+["Спрости: −18x³y² : 6xy",["−3x²y","3x²y","−12x²y","−3x³y"],0,"−18 : 6 = −3; x³ : x = x²; y² : y = y."],
+["Який результат 15m⁴ : (−5m²)?",["3m²","−3m²","−10m²","−3m⁶"],1,"15 : (−5) = −3; m⁴ : m² = m²."]
+]],
+["Многочлени",[
+["Який вираз є многочленом?",["4x² − 3x + 1","2/x + 1","√x + 2","x⁻² + 1"],0,"Многочлен — сума одночленів. У многочлені змінні не стоять у знаменнику та не мають від’ємних показників."],
+["Скільки членів має многочлен 3a² − 2a + 7?",["1","2","3","4"],2,"Многочлен має три члени: 3a², −2a і 7."],
+["Який многочлен є двочленом?",["x² + 1","x² + x + 1","5a","a − b + c"],0,"Двочлен містить два члени: x² та 1."]
+]],
+["Подібні члени",[
+["Які члени є подібними?",["3a і 3b","5x² і −2x²","x і x²","4ab і 4a"],1,"Подібні члени мають однакову буквенную частину — тут x²."],
+["Зведи подібні члени: 7x − 3x",["10x","4x","−4x","4"],1,"Віднімаємо коефіцієнти: 7 − 3 = 4."],
+["Спрости: 2a + 5b − 3a + b",["−a + 6b","5a + 6b","−a + 4b","a + 6b"],0,"Групуємо подібні: 2a − 3a = −a; 5b + b = 6b."]
+]],
+["Додавання многочленів",[
+["Спрости: (2x + 3) + (x − 5)",["3x − 2","3x + 8","x − 2","3x + 2"],0,"Розкриваємо дужки та зводимо подібні: 2x + x + 3 − 5 = 3x − 2."],
+["Знайди суму (a² + 2a) і (3a² − a)",["4a² + a","2a² + 3a","4a² + 3a","4a² − a"],0,"a² + 3a² = 4a²; 2a − a = a."],
+["Обери правильну рівність",["(m + 2) + (m − 2) = 2m","(m + 2) + (m − 2) = 2m + 4","= m²","= 0"],0,"m + m + 2 − 2 = 2m."]
+]],
+["Віднімання многочленів",[
+["Спрости: (5x + 2) − (2x − 3)",["3x − 1","3x + 5","7x − 1","7x + 5"],1,"Змінюємо знаки в другій дужці: 5x + 2 − 2x + 3 = 3x + 5."],
+["Знайди різницю (4a² + a) − (a² − 2a)",["3a² − a","3a² + 3a","5a² − a","3a² − 3a"],1,"4a² + a − a² + 2a = 3a² + 3a."],
+["Що потрібно зробити, розкриваючи дужки перед якими стоїть мінус?",["Залишити всі знаки","Змінити знаки всіх членів у дужках","Змінити лише перший знак","Помножити на нуль"],1,"Мінус перед дужками змінює знак кожного члена в дужках."]
+]],
+["Множення одночлена на многочлен",[
+["Розкрий дужки: 3x(x + 4)",["3x² + 4","3x² + 12x","3x + 12","3x² + 4x"],1,"Множимо 3x на кожний член: 3x · x + 3x · 4 = 3x² + 12x."],
+["Розкрий дужки: −2a(3a − 5)",["−6a² − 10a","−6a² + 10a","6a² + 10a","−6a + 10"],1,"−2a · 3a = −6a²; −2a · (−5) = +10a."],
+["Обери результат: 5m(2m² − m + 3)",["10m³ − 5m² + 15m","10m² − 5m + 15","7m³ + 3","10m³ + 5m² + 15m"],0,"Множимо 5m на кожний доданок многочлена."]
+]],
+["Множення многочлена на одночлен",[
+["Обчисли: (x² + 2x − 1) · 2",["2x² + 4x − 2","x² + 4x − 1","2x² + 2x − 2","2x² + 4x + 2"],0,"Множимо кожний член на 2."],
+["Розкрий дужки: (3a − 4) · (−2)",["−6a − 8","6a + 8","−6a + 8","6a − 8"],2,"3a · (−2) = −6a; (−4) · (−2) = +8."],
+["Знайди коефіцієнт при x у виразі 4(x² − 3x + 2)",["4","−12","12","−3"],1,"Після множення маємо 4x² − 12x + 8."]
+]],
+["Множення многочленів",[
+["Розкрий дужки: (x + 2)(x + 3)",["x² + 5x + 6","x² + 6x + 5","x² + x + 6","x² + 5"],0,"Множимо кожний член першого многочлена на кожний член другого: x² + 3x + 2x + 6."],
+["Обчисли: (a + 1)(a + 4)",["a² + 4a + 1","a² + 5a + 4","a² + 3a + 4","a² + 5a + 5"],1,"a·a + 4a + a + 4 = a² + 5a + 4."],
+["Який добуток дорівнює (x − 1)(x + 2)?",["x² + x − 2","x² − x − 2","x² + 3x + 2","x² − 3x − 2"],0,"x·x + 2x − x − 2 = x² + x − 2."]
+]],
+["Змішані завдання",[
+["Спрости: 2x² · 3x",["5x³","6x³","6x²","5x²"],1,"Множимо коефіцієнти та додаємо показники однакової основи."],
+["Спрости: (4a + 2) − (a − 3)",["3a − 1","5a + 5","3a + 5","5a − 1"],2,"4a + 2 − a + 3 = 3a + 5."],
+["Розв’яжи: 7x − 4 = 17",["3","−3","13","−13"],0,"7x = 21, тому x = 3."]
+]],
+["Алгебраїчний мікс",[
+["Обчисли: (−5)² − 3²",["−16","16","34","−34"],1,"25 − 9 = 16."],
+["Спрости: 2a² + 4a² − a²",["5a²","7a²","5a⁴","a²"],0,"Додаємо коефіцієнти подібних членів: 2 + 4 − 1 = 5."],
+["Обери правильну рівність",["a² · a³ = a⁶","a² · a³ = a⁵","a² · a³ = a","a² · a³ = a⁹"],1,"Під час множення степенів з однаковими основами показники додають."]
+]],
+["Фінальний виклик",[
+["Обчисли: 3² · 2 + 4",["22","26","30","34"],0,"3² = 9; 9 · 2 + 4 = 22."],
+["Спрости: 2x(x + 3) − 2x²",["6x","2x² + 6x","4x² + 3x","6x²"],0,"2x² + 6x − 2x² = 6x."],
+["Розв’яжи: 3(x − 2) = 12",["2","4","6","−2"],2,"x − 2 = 4, отже x = 6."]
+]],
+["Різдвяний математичний мікс",[
+["Обчисли: (−4)² − 2³",["8","−8","24","−24"],0,"(−4)² = 16, 2³ = 8; 16 − 8 = 8."],
+["Спрости: 3a² · (−2a³)",["−6a⁵","6a⁵","−6a⁶","a⁵"],0,"3 · (−2) = −6; a² · a³ = a⁵."],
+["Спрости: (2x + 1) + (3x − 4)",["5x − 3","5x + 5","x − 3","6x − 3"],0,"2x + 3x = 5x; 1 − 4 = −3."]
+]]
+];
+const ornaments=["⭐","🔔","🎀","🧦","🕯️","🎄","🍬","🧸","❄️","🎁","🦌","🧤","🛷","🍊","🌟","🪅","🧣","🕊️","🎶","🧩","🧁","🪄","🧵","🧨","👑"];
+const storageKey=(s,n)=>"alg_advent7_"+(s+"|"+n).toLocaleLowerCase("uk-UA").replace(/\s+/g," ").trim();
+let user=null,progress={},activeDay=0,qIndex=0,answered=false,selected=-1;
+const $=id=>document.getElementById(id);
+const today=()=>new Date().getDate()>=1&&new Date().getDate()<=25?new Date().getDate():new Date().getDate()<1?0:25;
+function save(){if(user)localStorage.setItem(storageKey(user.s,user.n),JSON.stringify(progress))}
+function enter(){const s=$("surname").value.trim(),n=$("firstname").value.trim();if(!s||!n){alert("Введи, будь ласка, ім’я та прізвище.");return}user={s,n};const raw=localStorage.getItem(storageKey(s,n));progress=raw?JSON.parse(raw):{days:{},toys:{}};progress.days=progress.days||{};progress.toys=progress.toys||{};$("entry").classList.add("hidden");$("main").classList.remove("hidden");$("who").textContent="👋 "+n;render()}
+function render(){const done=Object.keys(progress.days).filter(d=>progress.days[d].done).length;$("progressText").textContent=`Виконано: ${done} з 25`;$("progressBar").style.width=(done/25*100)+"%";$("toyText").textContent="Прикрас на ялинці: "+Object.keys(progress.toys).length;$("calendar").innerHTML="";for(let d=1;d<=25;d++){const b=document.createElement("button"),isDone=!!(progress.days[d]&&progress.days[d].done),isLocked=d>today()&&!new URLSearchParams(location.search).has("demo");b.className="day"+(isDone?" done":isLocked?" lock":d===today()?" today":"");b.disabled=isLocked;b.innerHTML=`<span>${d}</span><small>${isDone?ornaments[d-1]:isLocked?"🔒":"ВІДКРИЙ"}</small>`;b.onclick=()=>openDay(d);$("calendar").appendChild(b)}drawTree()}
+function showTab(which){$("calendarPane").classList.toggle("hidden",which!=="cal");$("treePane").classList.toggle("hidden",which!=="tree");$("taskPane").classList.add("hidden");$("calTab").classList.toggle("active",which==="cal");$("treeTab").classList.toggle("active",which==="tree")}
+function drawTree(){const done=Object.keys(progress.toys).map(Number).sort((a,b)=>a-b);let out="";for(let r=0;r<5;r++){out+='<div class="tree-row">';for(let c=0;c<r+1;c++){const idx=r*(r+1)/2+c;out+=`<span>${done.includes(idx+1)?ornaments[idx]:"🌲"}</span>`}out+="</div>"}out+='<div class="tree-base">🪵</div>';$("tree").innerHTML=out}
+function openDay(d){activeDay=d;qIndex=0;answered=false;selected=-1;$("calendarPane").classList.add("hidden");$("treePane").classList.add("hidden");$("taskPane").classList.remove("hidden");$("calTab").classList.remove("active");$("treeTab").classList.remove("active");renderQuestion()}
+function renderQuestion(){const day=topics[activeDay-1];$("dayLabel").textContent=`ДЕНЬ ${activeDay} · ЗАВДАННЯ ${qIndex+1} З 3`;$("topicTitle").textContent=day[0];const q=day[1][qIndex];$("question").textContent=q[0];$("options").innerHTML="";$("feedback").innerHTML="";$("next").classList.add("hidden");$("dayComplete").classList.add("hidden");$("qdots").innerHTML=[0,1,2].map(i=>`<i class="${i<qIndex?"done":""}"></i>`).join("");q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("options").appendChild(b)});answered=false}
+function choose(i){if(answered)return;const q=topics[activeDay-1][1][qIndex],buttons=[...$("options").children];if(i===q[2]){answered=true;buttons[i].classList.add("correct");buttons.forEach(b=>b.disabled=true);$("feedback").innerHTML=`<div class="feedback good">Правильно! ✨ ${q[3]}</div>`;$("next").classList.remove("hidden");$("next").textContent=qIndex===2?"Завершити день":"Наступне завдання";}else{buttons[i].classList.add("wrong");$("feedback").innerHTML=`<div class="feedback bad">Не зовсім так. Спробуй ще раз! Підказка: уважно застосуй відповідне правило.</div>`;setTimeout(()=>buttons[i].classList.remove("wrong"),650)}}
+function nextQuestion(){if(!answered)return;if(qIndex<2){qIndex++;renderQuestion()}else{progress.days[activeDay]={done:true,completedAt:new Date().toISOString()};progress.toys[activeDay]=ornaments[activeDay-1];save();$("question").classList.add("hidden");$("options").classList.add("hidden");$("feedback").innerHTML="";$("next").classList.add("hidden");$("qdots").innerHTML='<i class="done"></i><i class="done"></i><i class="done"></i>';$("dayComplete").classList.remove("hidden");$("topicTitle").textContent="Усі три завдання виконано!";$("dayLabel").textContent=`ДЕНЬ ${activeDay} · ГОТОВО`;render()}}
+function back(){ $("question").classList.remove("hidden");$("options").classList.remove("hidden");$("dayComplete").classList.add("hidden");showTab("cal")}
+$("enter").onclick=enter;$("firstname").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});$("calTab").onclick=()=>showTab("cal");$("treeTab").onclick=()=>showTab("tree");$("back").onclick=back;$("next").onclick=nextQuestion;$("toTree").onclick=()=>showTab("tree");
+</script></body></html>
